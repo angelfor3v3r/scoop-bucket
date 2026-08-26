@@ -1,0 +1,31 @@
+{
+    "version": "1.0.18",
+    "description": "Self-hosted tunnel solution for exposing local services to the internet",
+    "homepage": "https://github.com/amalshaji/portr",
+    "license": "AGPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/amalshaji/portr/releases/download/v1.0.18/portr_1.0.18_Windows_x86_64.zip",
+            "hash": "da11793a84a269614ede73410330ebcef5fdaa5e62e37c55ac5ccb4de8176ee9"
+        },
+        "arm64": {
+            "url": "https://github.com/amalshaji/portr/releases/download/v1.0.18/portr_1.0.18_Windows_arm64.zip",
+            "hash": "17f24701b66a17745c238dff378906e62ab15f65831888d33b103faf1e2706f2"
+        }
+    },
+    "bin": "portr.exe",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/amalshaji/portr/releases/download/v$version/portr_$version_Windows_x86_64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/amalshaji/portr/releases/download/v$version/portr_$version_Windows_arm64.zip"
+            }
+        },
+        "hash": {
+            "url": "https://github.com/amalshaji/portr/releases/download/v$version/checksums.txt"
+        }
+    }
+}
