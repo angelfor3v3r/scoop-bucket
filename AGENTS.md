@@ -91,7 +91,8 @@ scoop bucket rm bucket-local
 This repository uses Excavator to keep manifests updated automatically.
 
 * Keep workflow permissions minimal. The repository's default `GITHUB_TOKEN` is read-only, so a workflow must declare any write permission it needs.
-* `contents: write` is required for automated manifest commits.
+* Each job declares its own permissions. `contents: write` on the Excavate job is required for automated manifest commits.
+* The Keepalive job re-enables `excavator.yml` on every run, because GitHub disables scheduled workflows in public repositories after 60 days without repository activity. It needs `actions: write`. Keep it unless the schedule is removed, and update the file name in it if the workflow is renamed.
 * Keep manual workflow dispatch available for testing.
 * Prevent concurrent Excavator runs where practical.
 * Pin every action to a full commit SHA with a `# vX.Y.Z` comment. Dependabot (`.github/dependabot.yml`) opens monthly PRs to update the pins.
