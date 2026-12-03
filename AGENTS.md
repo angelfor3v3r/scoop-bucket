@@ -10,6 +10,7 @@ This repository is a personal [Scoop](https://scoop.sh) bucket for Windows appli
 * GitHub Actions workflows belong in `.github/workflows/`.
 * Keep `README.md` generic and user-facing.
 * Keep repository text files using LF line endings.
+* After editing the README or any code comments (workflows, manifests, scripts), do a humanizer pass on that text (the `humanizer` skill, where available) to remove AI writing patterns. Never run humanizer on agent-facing files such as `AGENTS.md`, `CLAUDE.md`, or other agent instruction files.
 
 ## Manifest guidelines
 
@@ -108,4 +109,3 @@ The README is intended for users of the bucket.
 * Do not expose internal maintenance instructions there.
 * Do not mention `AGENTS.md` in user-facing documentation; agents that support it will discover it automatically.
 * Avoid package-specific usage documentation in the README unless it is required for installation.
-* After editing the README, do a humanizer pass on it (the `humanizer` skill, where available) to remove AI writing patterns. Never run humanizer on agent-facing files such as `AGENTS.md`, `CLAUDE.md`, or other agent instruction files.
